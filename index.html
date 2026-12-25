@@ -309,8 +309,8 @@ b.onfocus=function(){b.style.borderColor='#f08a1c'};b.onblur=function(){b.style.
 head.appendChild(b);card.appendChild(head);
 var list=el('div','flex:1;min-height:0;overflow:hidden;column-fill:auto;column-gap:28px;font-size:30px;font-weight:700'+(items.length>18?';column-count:2':''));
 if(!items.length)list.appendChild(el('div','color:#8a98a5;font-size:26px','Nothing on the list right now.'));
-items.forEach(function(t){list.appendChild(el('div','break-inside:avoid;padding:.35em 0 .35em 1.3em;text-indent:-1.3em;border-bottom:1px solid #e8edf1;overflow-wrap:anywhere','\u25A2 '+t))});
-card.appendChild(list);card.appendChild(el('div','margin-top:14px;font-size:18px;color:#5b6b7a;font-weight:700','To add something, Levi texts Instinct: add milk'));
+var hot=/urgent|asap|today|tonight|right away|now\b/i,soft=/not urgent|no rush/i;function u(x){var d=(x&&x.d)||'';return hot.test(d)&&!soft.test(d)?0:1}items=items.map(function(x){return typeof x==='string'?{t:x,d:''}:x});items.sort(function(a,b){return u(a)-u(b)});items.forEach(function(x){var row=el('div','break-inside:avoid;padding:.35em 0 .35em 1.3em;border-bottom:1px solid #e8edf1;overflow-wrap:anywhere');row.appendChild(el('div','text-indent:-1.3em','\u25A2 '+x.t));if(x.d)row.appendChild(el('div','font-size:.72em;font-weight:800;color:'+(u(x)?'#5b6b7a':'#c2410c'),x.d));list.appendChild(row)});
+card.appendChild(list);card.appendChild(el('div','margin-top:14px;font-size:18px;color:#5b6b7a;font-weight:700','To add, Levi texts Instinct, for example: add milk from Pomegranate, urgent'));
 o.appendChild(card);root.appendChild(o);
 var f=30;while(list.firstChild&&(list.scrollHeight>list.clientHeight+1||list.scrollWidth>list.clientWidth+1)&&f>11){f-=1;list.style.fontSize=f+'px';if(f<24&&items.length>10)list.style.columnCount=2;if(f<16)list.style.columnCount=3}
 b.focus();tmr=setTimeout(close,180000)};
